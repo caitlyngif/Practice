@@ -1,0 +1,7 @@
+print("Hello World")
+
+results = []
+for i in range (10):
+    results.append(i)
+
+print(results)

@@ -1,0 +1,59 @@
+"""
+O(n*log(n)) running time
+    optimal running time for comparison based algorithms
+
+divide and conquer algorithm
+    breaks down problem into multiple subproblems recursively until they become simple to solve
+    solutions are combined to solve original problem
+
+General Principle
+1. split array in half
+2. call merge_sort on each half to sort them recursively
+3. merge both sorted halves into one sorted array
+
+"""
+
+def merge_sort(arr):
+    if len(arr) <= 1:
+        return arr
+    mid = len(arr) // 2
+    leftHalf = arr[:mid]
+    rightHalf = arr[mid:]
+
+    # recursion
+    merge_sort(leftHalf)
+    merge_sort(rightHalf)
+
+    # merge
+    i = 0   # leftHalf index
+    j = 0   # rightHalf index
+    k = 0   # merged array index
+
+    while (i < len(leftHalf) and j < len(rightHalf)):
+        if leftHalf[i] < rightHalf[j]:
+            arr[k] = leftHalf[i]
+            i += 1
+            k += 1
+        else:
+            arr[k] = rightHalf[j]
+            j += 1
+            k += 1
+    
+    # cleanup loop, runs if leftHalf still has an element, but rightHalf is empty
+    while (i < len(leftHalf)):
+        arr[k] = leftHalf[i]
+        i += 1
+        k += 1
+
+    # cleanup loop, runs if rightHalf still has an element, but leftHalf is empty
+    while (j < len(rightHalf)):
+        arr[k] = rightHalf[j]
+        j += 1
+        k += 1
+    
+    return arr
+
+myList = [3, 7, 6, -10, 15, 23.5, 55, -13]
+mySortedList = merge_sort(myList)
+
+print("Sorted array: ", mySortedList)
